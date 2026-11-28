@@ -564,14 +564,14 @@ export const siteConfig = {
   testimonials: [
     {
       id: 1,
-      name: "Rahul & Ananya Verma",
-      role: "Honeymoon Travelers",
-      initials: "RA",
-      avatarColor: "bg-sunset text-white",
+      name: "Shana",
+      role: "Verified Traveler",
+      initials: "SH",
+      avatarColor: "bg-sunset text-[#002B1B] font-bold",
       rating: 5,
       comment:
-        "Flyroot arranged our dream getaway seamlessly. Every detail was coordinated with care, and having round-the-clock WhatsApp support gave us true peace of mind.",
-      tag: "Placeholder Review",
+        "Everything was perfect and went so smoothly. The team was very friendly and helpful throughout the process, giving me a great experience with Flyroot International. Thank you so much for the excellent service and support!",
+      tag: "Verified Review",
     },
     {
       id: 2,
