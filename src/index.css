@@ -1,0 +1,398 @@
+@import "./theme.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    background-color: #002B1B;
+    color: #FFF7F0;
+    font-family: 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  ::selection {
+    background-color: #FFD32A;
+    color: #002B1B;
+  }
+}
+
+/* FlyRoot inspired navigation styling */
+.glass-nav-top {
+  background: linear-gradient(180deg, rgba(0, 43, 27, 0.88) 0%, rgba(0, 43, 27, 0.45) 60%, transparent 100%);
+}
+
+.glass-nav-scrolled {
+  background: rgba(0, 35, 20, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 247, 240, 0.10);
+  box-shadow: 0 10px 30px rgba(0, 29, 16, 0.50);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #002B1B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 247, 240, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD32A;
+}
+
+/* ==========================================================================
+   EXACT ANIMATION SYSTEM (FROM HTML TEMPLATE) & RESPONSIVE REFINEMENTS
+   1. Scroll progress indicator bar (#bar)
+   2. Fullscreen Preloader (#load, .go, .done)
+   3. Individual letters staggered animation (.ch, .wd, .in)
+   4. Scroll reveal directions (.a, .l, .r, .t, .u, .z, .f, .in)
+   5. Button moving shine effect (.btn:after, .btn-shine::after)
+   6. Continuous image zoom Ken Burns (@keyframes kb)
+   7. Continuous floating WhatsApp pulse (@keyframes pulse)
+   8. Responsive overflow & motion accessibility clamps
+   ========================================================================== */
+
+/* 1. Scroll Progress Bar */
+#bar {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fff3b0, #ffd12e);
+  z-index: 60;
+  width: 0;
+  pointer-events: none;
+  transition: width 0.08s ease-out;
+}
+
+/* 2. Fullscreen Preloader */
+#load {
+  position: fixed;
+  inset: 0;
+  background: #012c19;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#load img {
+  width: min(300px, 76vw);
+  aspect-ratio: 5 / 2;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#load i {
+  display: block;
+  width: min(240px, 60vw);
+  height: 3px;
+  margin-top: 26px;
+  border-radius: 9px;
+  background: #ffffff26;
+  overflow: hidden;
+}
+
+#load i:after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+#load.go img {
+  opacity: 1;
+  transform: none;
+}
+
+#load.go i:after {
+  animation: fill 3s cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+
+#load.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+/* 3. Text Staggered Individual Letter Animation */
+.ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg)) scale(1.3);
+  will-change: opacity, transform;
+}
+
+.in .ch,
+.ch.in {
+  animation: ch 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+.wd {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@keyframes ch {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 4. Scroll Reveal Directions */
+.a {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+  will-change: opacity, transform;
+}
+
+.a.l {
+  transform: translateX(-90px) rotate(-5deg);
+}
+
+.a.r {
+  transform: translateX(90px) rotate(5deg);
+}
+
+.a.t {
+  transform: translateY(-80px);
+}
+
+.a.u {
+  transform: translateY(90px);
+}
+
+.a.z {
+  transform: scale(0.4) rotate(-8deg);
+}
+
+.a.f {
+  transform: perspective(800px) rotateX(65deg) translateY(50px);
+}
+
+.a.in,
+.a.reveal-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Backward compatibility for existing reveal classes */
+.reveal-init {
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-left-hidden {
+  opacity: 0;
+  transform: translateX(-90px) rotate(-5deg);
+}
+.reveal-right-hidden {
+  opacity: 0;
+  transform: translateX(90px) rotate(5deg);
+}
+.reveal-top-hidden {
+  opacity: 0;
+  transform: translateY(-80px);
+}
+.reveal-bottom-hidden {
+  opacity: 0;
+  transform: translateY(90px);
+}
+.reveal-zoom-hidden {
+  opacity: 0;
+  transform: scale(0.4) rotate(-8deg);
+}
+
+/* 5. Button Moving Shine Effect (Strictly Contained to Hero CTA Buttons) */
+.btn,
+.btn-shine {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn:after,
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45px;
+  left: -70px;
+  background: rgba(255, 255, 255, 0.8);
+  transform: skewX(-22deg);
+  animation: sh 2.8s infinite;
+  pointer-events: none;
+}
+
+/* Ensure cards never have any overflow or runaway pseudo-elements */
+.glass-card,
+.glass-hero-card,
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes sh {
+  40%, 100% {
+    left: 120%;
+  }
+}
+
+/* 6. Continuous Image Zoom (Ken Burns) */
+@keyframes kb {
+  to {
+    transform: scale(1.15) translate(2%, -2%);
+  }
+}
+
+.animate-slow-zoom,
+.kenburns-bg {
+  animation: kb 16s ease-in-out infinite alternate !important;
+  will-change: transform;
+}
+
+.animate-slow-zoom-card,
+.kenburns-card {
+  animation: kb 9s ease-in-out infinite alternate !important;
+  will-change: transform;
+}
+
+/* 7. Continuous Floating WhatsApp Pulse */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.67);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-pulse,
+.fab {
+  animation: pulse 1.8s infinite !important;
+}
+
+/* Dual rings fallback */
+@keyframes whatsappPulseRing1 {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  50% { transform: scale(1.35); opacity: 0.35; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+@keyframes whatsappPulseRing2 {
+  0% { transform: scale(0.9); opacity: 0; }
+  25% { opacity: 0.7; }
+  75% { transform: scale(1.45); opacity: 0.25; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+.whatsapp-pulse-ring-1 {
+  animation: whatsappPulseRing1 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+.whatsapp-pulse-ring-2 {
+  animation: whatsappPulseRing2 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite 1.2s;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE ANIMATION PROBLEM FIXES
+   - Prevents horizontal viewport overflow/stretching on mobile screens <= 640px
+   - Clamps high 90px translateX and 60px letter offsets to safe proportional ranges
+   - Prevents 3D perspective clipping on small viewports
+   ========================================================================== */
+@media (max-width: 640px) {
+  .a.l,
+  .reveal-left-hidden {
+    transform: translateX(-32px) rotate(-2deg);
+  }
+
+  .a.r,
+  .reveal-right-hidden {
+    transform: translateX(32px) rotate(2deg);
+  }
+
+  .a.t,
+  .reveal-top-hidden {
+    transform: translateY(-36px);
+  }
+
+  .a.u,
+  .reveal-bottom-hidden {
+    transform: translateY(40px);
+  }
+
+  .a.z,
+  .reveal-zoom-hidden {
+    transform: scale(0.75) rotate(-3deg);
+  }
+
+  .a.f {
+    transform: translateY(30px) scale(0.95);
+  }
+
+  /* Clamped letter offsets on mobile: maintains beautiful staggered entry without pushing outside screen */
+  .ch {
+    transform: translate(calc(var(--x, 0px) * 0.4), calc(var(--y, 0px) * 0.4)) rotate(calc(var(--r, 0deg) * 0.5)) scale(1.15);
+  }
+
+  /* Strict horizontal safety on mobile */
+  html, body, #root, main {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* Accessibility: User preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .a,
+  .ch,
+  .in .ch,
+  .btn:after,
+  .btn-shine::after,
+  #load i:after,
+  .animate-slow-zoom,
+  .kenburns-bg,
+  .kenburns-card,
+  .whatsapp-pulse,
+  .fab {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   FLYROOT INTERNATIONAL - OFFICIAL LOGO COLOR THEME
+   Deep Forest Green (#003B25), Very Deep Green (#002B1B),
+   Warm Off-White (#FFF7F0), Golden Yellow (#FFD32A)
+   ========================================================================== */
+
+:root {
+  /* 1. Typography Tokens */
+  --font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+
+  /* 2. Color Palette Tokens - FlyRoot Logo Palette */
+  --color-page-bg: #002B1B;             /* Very deep green */
+  --color-forest: #003B25;              /* Primary background: Deep forest green */
+  --color-forest-dark: #002B1B;         /* Dark background: Very deep green */
+  --color-primary: #FFD32A;             /* Secondary accent: Golden yellow */
+  --color-primary-hover: #E5BD19;       /* Golden yellow hover */
+  --color-primary-light: rgba(255, 211, 42, 0.15);
+  --color-gold: #FFD32A;
+  --color-gold-star: #FFD32A;
+  --color-teal: #FFD32A;
+  --color-text-main: #FFF7F0;           /* Primary accent / Text: Warm off-white */
+  --color-text-muted: rgba(255, 247, 240, 0.85);
+  --color-text-dim: rgba(255, 247, 240, 0.65);
+  --color-text-dark: #002B1B;           /* Dark green text on yellow/off-white surfaces */
+
+  /* 3. Glassmorphism Tokens (Subtle low-contrast green shades) */
+  --glass-bg: rgba(0, 43, 27, 0.62);
+  --glass-bg-strong: rgba(0, 35, 20, 0.82);
+  --glass-bg-nav: linear-gradient(to right, rgba(0, 43, 27, 0.90), rgba(0, 59, 37, 0.60));
+  --glass-bg-nav-scrolled: rgba(0, 35, 20, 0.95);
+  --glass-bg-card: rgba(0, 43, 27, 0.62);
+  --glass-bg-light: #FFF7F0;
+  --glass-blur: 12px;
+  --glass-blur-nav: 12px;
+  --glass-blur-strong: 16px;
+  --glass-border: 1px solid rgba(255, 247, 240, 0.12);
+  --glass-border-strong: 1px solid rgba(255, 247, 240, 0.18);
+  --glass-border-light: 1px solid rgba(255, 247, 240, 0.08);
+
+  /* 4. Radii Tokens */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-banner: 20px;
+  --radius-pill: 30px;
+  --radius-full: 9999px;
+
+  /* 5. Shadows Tokens */
+  --shadow-card: 0 8px 32px 0 rgba(0, 29, 16, 0.45);
+  --shadow-card-hover: 0 16px 40px 0 rgba(0, 29, 16, 0.65);
+  --shadow-nav: 0 10px 24px rgba(0, 29, 16, 0.45);
+  --shadow-btn: 0 4px 14px rgba(255, 211, 42, 0.40);
+  --shadow-float-whatsapp: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  /* 6. Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.25s ease;
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   GLASS UTILITY CLASSES (WITH NON-BACKDROP-FILTER FALLBACKS)
+   ========================================================================== */
+
+/* Standard Glass Card */
+.glass {
+  background: rgba(0, 43, 27, 0.88);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+/* Strong Glass (Higher opacity for content-dense cards) */
+.glass-strong {
+  background: rgba(0, 35, 20, 0.94);
+  border: var(--glass-border-strong);
+  box-shadow: var(--shadow-card);
+}
+@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur-strong));
+    -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+  }
+}
+
+/* FlyRoot Glass Card */
+.glass-card {
+  background: rgba(0, 43, 27, 0.85);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .glass-card {
+    background: var(--glass-bg-card);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+.glass-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 211, 42, 0.40);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Exact FlyRoot Large Transparent Hero Card */
+.glass-hero-card {
+  background: rgba(0, 43, 27, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 247, 240, 0.14);
+  box-shadow: 0 12px 40px rgba(0, 29, 16, 0.40);
+  border-radius: 24px;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.glass-hero-card:hover {
+  box-shadow: 0 16px 48px rgba(0, 29, 16, 0.55);
+}
+
+/* Utility to hide scrollbar on mobile filter chips while preserving smooth scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* FlyRoot Navigation Bar */
+.glass-nav-ref {
+  background: rgba(0, 35, 20, 0.96);
+  border-bottom: var(--glass-border-light);
+  box-shadow: var(--shadow-nav);
+}
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .glass-nav-ref {
+    background: var(--glass-bg-nav-scrolled);
+    backdrop-filter: blur(var(--glass-blur-nav));
+    -webkit-backdrop-filter: blur(var(--glass-blur-nav));
+  }
+}
+
+/* FlyRoot Glass Button */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  background: #FFF7F0;
+  color: #002B1B;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+.btn-glass:hover {
+  background: var(--color-primary);
+  color: #002B1B;
+  box-shadow: var(--shadow-btn);
+  transform: translateY(-2px);
+}
+.btn-glass:active {
+  transform: translateY(0);
+}
+
+/* FlyRoot Golden Yellow Primary Button */
+.btn-primary-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #002B1B;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  box-shadow: var(--shadow-btn);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+.btn-primary-ref:hover {
+  background: var(--color-primary-hover);
+  color: #002B1B;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 211, 42, 0.45);
+}
+
+/* Section Heading Style */
+.ref-section-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #FFF7F0;
+}
+@media (max-width: 768px) {
+  .ref-section-title {
+    font-size: 28px;
+  }
+}
+
+/* Section Label with golden indicator */
+.ref-section-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 18px 0 14px;
+  border-left: 4px solid var(--color-primary);
+  padding-left: 10px;
+  color: #FFF7F0;
+}
+
+/* Upcoming Project / Highlight Banner (.pv-banner) */
+.ref-pv-banner {
+  border-radius: var(--radius-banner);
+  overflow: hidden;
+  border: 1px solid rgba(255, 247, 240, 0.14);
+  background:
+    radial-gradient(circle at 85% 90%, rgba(255, 211, 42, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(0, 59, 37, 0.92), rgba(0, 43, 27, 0.75));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 29, 16, 0.50);
+}
+
+/* Mobile & Global Overflow Safety */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Hide scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
