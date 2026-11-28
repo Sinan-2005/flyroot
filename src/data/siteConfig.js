@@ -575,14 +575,14 @@ export const siteConfig = {
     },
     {
       id: 2,
-      name: "Faisal K. Rahman",
-      role: "Family Vacation to Dubai",
-      initials: "FK",
+      name: "Niha",
+      role: "Verified Traveler",
+      initials: "NH",
       avatarColor: "bg-softTeal text-navy font-semibold",
       rating: 5,
       comment:
-        "Extremely responsive and professional. Flyroot took all the stress out of our international travel itinerary. Truly a 5-star experience from start to finish.",
-      tag: "Placeholder Review",
+        "I really liked the service. Everything was well arranged, and the experience was very good. The team was friendly and helpful. I am very happy with the overall service. Thank you, Flyroot International!",
+      tag: "Verified Review",
     },
     {
       id: 3,
