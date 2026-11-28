@@ -46,13 +46,13 @@ export default function Hero() {
           </p>
         </ScrollReveal>
 
-        {/* Action Buttons with Button Moving Shine Animation */}
+        {/* Action Buttons */}
         <ScrollReveal direction="bottom" delay={450}>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md mx-auto mb-4 sm:mb-7 px-2 sm:px-0">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xl mx-auto mb-4 sm:mb-7 px-4">
             <a
               href="#destinations"
               onClick={scrollToDestinations}
-              className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full bg-sunset hover:bg-sunset-hover text-[#002B1B] font-bold text-xs xs:text-sm sm:text-base shadow-lg shadow-sunset/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 tracking-wide whitespace-nowrap"
+              className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-sunset hover:bg-sunset-hover text-[#002B1B] font-bold text-xs sm:text-sm md:text-base shadow-lg shadow-sunset/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 tracking-wide whitespace-nowrap"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
@@ -62,7 +62,7 @@ export default function Hero() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#FFF7F0] text-[#002B1B] hover:bg-sunset hover:text-[#002B1B] font-bold text-xs xs:text-sm sm:text-base shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 tracking-wide whitespace-nowrap"
+              className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#FFF7F0] text-[#002B1B] hover:bg-sunset hover:text-[#002B1B] font-bold text-xs sm:text-sm md:text-base shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 tracking-wide whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#002B1B] fill-[#002B1B]/20 shrink-0" />
               <span>Plan Your Trip (WhatsApp)</span>
