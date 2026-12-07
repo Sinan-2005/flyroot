@@ -43,7 +43,7 @@ export default function About() {
                   </div>
 
                   {/* Image caption quote */}
-                  <div className="absolute bottom-11 sm:bottom-16 left-3.5 sm:left-6 right-3.5 sm:right-6 text-white z-10">
+                  <div className="absolute bottom-14 sm:bottom-20 left-3.5 sm:left-6 right-3.5 sm:right-6 text-white z-10">
                     <p className="font-serif text-xs sm:text-base font-medium text-warmWhite drop-shadow-md">
                       "Find your journey across unforgettable landscapes."
                     </p>
@@ -51,8 +51,12 @@ export default function About() {
                 </div>
 
                 {/* Floating Stat Card with Zoom Scroll Reveal */}
-                <ScrollReveal direction="zoom" delay={300}>
-                  <div className="absolute -bottom-3 sm:-bottom-5 left-2.5 right-2.5 sm:left-4 sm:right-auto glass-card p-2.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-2xl border border-white/20 flex items-center gap-2.5 sm:gap-4 max-w-full sm:max-w-xs text-white z-20">
+                <ScrollReveal
+                  direction="zoom"
+                  delay={300}
+                  className="absolute -bottom-3 sm:-bottom-5 left-2.5 right-2.5 sm:left-4 sm:right-auto max-w-full sm:max-w-xs z-20"
+                >
+                  <div className="glass-card p-2.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-2xl border border-white/20 flex items-center gap-2.5 sm:gap-4 text-white w-full">
                     <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-2xl bg-white/10 flex items-center justify-center text-sunset shrink-0">
                       <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>

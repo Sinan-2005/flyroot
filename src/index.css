@@ -258,11 +258,16 @@ body.lock {
   pointer-events: none;
 }
 
-/* Ensure cards never have any overflow or runaway pseudo-elements */
+/* Ensure cards never have any overflow or runaway pseudo-elements without overriding absolute/fixed positioning */
+.glass-card:not(.absolute):not(.fixed),
+.glass-hero-card:not(.absolute):not(.fixed),
+.card:not(.absolute):not(.fixed) {
+  position: relative;
+}
+
 .glass-card,
 .glass-hero-card,
 .card {
-  position: relative;
   overflow: hidden;
 }
 
