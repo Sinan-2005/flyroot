@@ -586,14 +586,14 @@ export const siteConfig = {
     },
     {
       id: 3,
-      name: "Deepak & Friends",
-      role: "Kashmir Road & Valley Tour",
-      initials: "DF",
+      name: "Sinan & Friends",
+      role: "Agra, Delhi & Manali Tour",
+      initials: "SF",
       avatarColor: "bg-navy-light text-warmWhite",
       rating: 5,
       comment:
-        "Unbeatable support and genuine hospitality. The itinerary was perfectly balanced without feeling rushed. We look forward to planning our next journey with Flyroot!",
-      tag: "Placeholder Review",
+        "We booked the Agra, Delhi, and Manali package through Flyroot International, and the experience was amazing! Everything was perfectly arranged. Our guide was friendly, supportive, and always ready to help us. The food was excellent, and we enjoyed every moment of the trip. Thank you, Flyroot, for giving us such a wonderful experience and beautiful memories. Highly recommended!",
+      tag: "Verified Review",
     },
   ],
 
