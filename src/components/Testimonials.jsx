@@ -6,11 +6,11 @@ import ScrollReveal from './ScrollReveal';
 
 export default function Testimonials() {
   return (
-    <section className="py-10 sm:py-16 lg:py-24 bg-transparent relative text-white w-full">
+    <section className="py-10 sm:py-14 lg:py-16 bg-transparent relative text-white w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Scroll Reveal & Staggered Letter Animation */}
-        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
           <ScrollReveal direction="top" delay={80}>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset/15 border border-sunset/30 text-sunset text-xs sm:text-sm font-semibold mb-2.5 tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5 text-sunset" />
@@ -42,7 +42,7 @@ export default function Testimonials() {
         </div>
 
         {/* Testimonials Grid with Staggered Scroll Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
           {siteConfig.testimonials.map((item, idx) => (
             <ScrollReveal
               key={item.id}
@@ -52,11 +52,11 @@ export default function Testimonials() {
               className="h-full"
             >
               <div
-                className="relative p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl glass-card border border-white/14 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-2xl h-full"
+                className="relative p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl glass-card border border-white/14 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-2xl h-full"
               >
                 <div>
-                  {/* Header with Star Rating and Placeholder Tag */}
-                  <div className="flex items-center justify-between gap-2 mb-3 sm:mb-5">
+                  {/* Header with Star Rating and Verified Tag */}
+                  <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
                     <div className="flex items-center gap-1 text-[#FFD32A] shrink-0">
                       {[...Array(item.rating)].map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#FFD32A]" />
@@ -69,13 +69,13 @@ export default function Testimonials() {
                   </div>
 
                   {/* Review Text */}
-                  <p className="text-xs sm:text-sm lg:text-base text-warmWhite/85 italic leading-relaxed mb-3 sm:mb-6 font-normal">
+                  <p className="text-xs sm:text-sm lg:text-[15px] text-warmWhite/85 italic leading-relaxed mb-4 sm:mb-5 font-normal">
                     "{item.comment}"
                   </p>
                 </div>
 
                 {/* Reviewer Profile */}
-                <div className="pt-3 sm:pt-4 border-t border-white/10 flex items-center gap-2.5 sm:gap-3.5">
+                <div className="pt-3 sm:pt-3.5 border-t border-white/10 flex items-center gap-2.5 sm:gap-3">
                   <div
                     className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shadow-sm shrink-0 ${item.avatarColor}`}
                   >

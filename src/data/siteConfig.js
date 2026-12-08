@@ -592,7 +592,7 @@ export const siteConfig = {
       avatarColor: "bg-navy-light text-warmWhite",
       rating: 5,
       comment:
-        "We booked the Agra, Delhi, and Manali package through Flyroot International, and the experience was amazing! Everything was perfectly arranged. Our guide was friendly, supportive, and always ready to help us. The food was excellent, and we enjoyed every moment of the trip. Thank you, Flyroot, for giving us such a wonderful experience and beautiful memories. Highly recommended!",
+        "Our Agra, Delhi, and Manali trip with Flyroot International was amazing! Everything was perfectly arranged with a friendly, supportive guide and excellent food. Thank you for the wonderful memories. Highly recommended!",
       tag: "Verified Review",
     },
   ],
